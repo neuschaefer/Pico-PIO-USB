@@ -125,7 +125,6 @@ static void __no_inline_not_in_flash_func(usb_device_packet_handler)(void) {
   pio_port_t *pp = PIO_USB_PIO_PORT(0);
   root_port_t *rport = PIO_USB_ROOT_PORT(0);
 
-  gpio_clr_mask(1<<3);
   //
   // time critical start
   //
@@ -135,7 +134,6 @@ static void __no_inline_not_in_flash_func(usb_device_packet_handler)(void) {
   if (token == USB_PID_IN) {
     int8_t ep_num = device_receive_ep_address(token, addr);
     if (ep_num < 0) {
-      gpio_set_mask(1 << 3);
       return;
     }
 
@@ -199,7 +197,6 @@ static void __no_inline_not_in_flash_func(usb_device_packet_handler)(void) {
     }
     endpoint_t *ep = PIO_USB_ENDPOINT(ep_num << 1);
 
-  gpio_clr_mask(1<<4);
     uint8_t handshake = ep->stalled
                            ? USB_PID_STALL
                            : (ep->has_transfer ? USB_PID_ACK : USB_PID_NAK);
